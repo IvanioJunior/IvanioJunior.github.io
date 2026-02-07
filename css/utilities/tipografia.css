@@ -71,11 +71,15 @@
   }
 
   .font-1-ts {
-    font-size: 1.5rem;
+    font-size: 1.9rem;
   }
 
   .font-1-p {
     font-size: 1rem;
+  }
+
+  .font-1-l {
+    font-size: 1.3rem;
   }
 
   .font-2-h {

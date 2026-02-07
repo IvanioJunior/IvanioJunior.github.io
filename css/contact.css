@@ -23,3 +23,9 @@
   gap: 15px;
   align-items: center;
 }
+
+@media (max-width: 500px) {
+  .contact-links li span {
+    display: none;
+  }
+}
