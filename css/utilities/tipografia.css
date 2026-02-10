@@ -18,8 +18,20 @@
 
 .font-1-l {
   font:
-    500 1.4rem/1.5 "Alegrey",
+    500 1.5rem/1.5 "Alegrey",
     serif;
+}
+
+.font-1-tf {
+  font:
+    500 2rem/1.1 "Alegrey",
+    serif;
+}
+
+.font-1-f {
+  font:
+    400 1.22rem/1.5 "Alegrey",
+    sans-serif;
 }
 
 .font-2-t {
@@ -61,6 +73,12 @@
 .font-2-p {
   font:
     600 1.125rem/1.5 "Roboto Condensed",
+    sans-serif;
+}
+
+.font-2-f {
+  font:
+    600 1.25rem/1.5 "Roboto Condensed",
     sans-serif;
 }
 
