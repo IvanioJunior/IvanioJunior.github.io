@@ -17,7 +17,8 @@
 
 .footer-contact li a {
   display: inline-flex;
-  gap: 15px;
+  align-items: center;
+  gap: 10px;
 }
 
 .footer-contact li,

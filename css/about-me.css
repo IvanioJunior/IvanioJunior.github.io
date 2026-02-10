@@ -2,10 +2,10 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   position: relative;
-  margin-top: 30px;
-  margin-bottom: 90px;
   align-items: center;
   justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 90px;
   gap: 90px;
 }
 
@@ -29,7 +29,6 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
-
   .content-sobre::after {
     display: none;
   }

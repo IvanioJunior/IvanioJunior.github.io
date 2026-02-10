@@ -31,3 +31,7 @@ a {
   text-decoration: none;
   color: initial;
 }
+
+html {
+  scroll-behavior: smooth;
+}

@@ -20,8 +20,8 @@
 .contact-links-2 li a {
   display: inline-flex;
   gap: 15px;
-  margin-top: 20px;
   align-items: center;
+  margin-top: 20px;
 }
 
 .contact-links-2 li:hover a {
