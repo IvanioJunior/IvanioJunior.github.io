@@ -1,4 +1,4 @@
-// init slide :(
+// init slide * U *
 
 const slide = document.querySelector(".slide");
 const wrapper = document.querySelector(".wrapper-slide");
