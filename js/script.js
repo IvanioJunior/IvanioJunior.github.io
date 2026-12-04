@@ -5,12 +5,13 @@ const wrapper = document.querySelector(".wrapper-slide");
 const dist = { finalPosition: 0, stratX: 0, movement: 0 };
 
 function moveSlide(distX) {
+  dist.movePosition = distX;
   slide.style.transform = `translate3d(${distX}px, 0, 0)`;
 }
 
-function upidatePosition(clientX) {
-  dist.movement = dist.stratX - clientX;
-  return dist.movement;
+function updatePosition(clientX) {
+  dist.movement = (dist.stratX - clientX) * 1.5;
+  return dist.finalPosition - dist.movement;
 }
 
 function onStrat(event) {
@@ -20,12 +21,13 @@ function onStrat(event) {
 }
 
 function onMove(event) {
-  const finalPosition = upidatePosition(event.clientX);
+  const finalPosition = updatePosition(event.clientX);
   moveSlide(finalPosition);
 }
 
 function onEnd(event) {
   wrapper.removeEventListener("mousemove", onMove);
+  dist.finalPosition = dist.movePosition;
 }
 
 function addSlideEvents() {
