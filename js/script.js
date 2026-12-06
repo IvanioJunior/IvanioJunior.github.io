@@ -15,24 +15,39 @@ function updatePosition(clientX) {
 }
 
 function onStrat(event) {
-  event.preventDefault();
-  dist.stratX = event.clientX;
-  wrapper.addEventListener("mousemove", onMove);
+  let movetype;
+  if (event.type === "mousedown") {
+    event.preventDefault();
+    dist.stratX = event.clientX;
+    movetype = "mousedown";
+  } else {
+    dist.stratX = event.changedTouches[0].clientX;
+    movetype = "touchmove";
+  }
+
+  wrapper.addEventListener(movetype, onMove);
 }
 
 function onMove(event) {
-  const finalPosition = updatePosition(event.clientX);
+  const pointerPosition =
+    event.type === "mousemove"
+      ? event.clientX
+      : event.changedTouches[0].clientX;
+  const finalPosition = updatePosition(pointerPosition);
   moveSlide(finalPosition);
 }
 
 function onEnd(event) {
-  wrapper.removeEventListener("mousemove", onMove);
+  const movetype = event.type === "moseup" ? "mosemove" : "touchmove";
+  wrapper.removeEventListener(movetype, onMove);
   dist.finalPosition = dist.movePosition;
 }
 
 function addSlideEvents() {
   wrapper.addEventListener("mousedown", onStrat);
+  wrapper.addEventListener("touchstart", onStrat);
   wrapper.addEventListener("mouseup", onEnd);
+  wrapper.addEventListener("touchend", onEnd);
 }
 
 addSlideEvents();
