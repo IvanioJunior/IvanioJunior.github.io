@@ -19,12 +19,11 @@ function onStrat(event) {
   if (event.type === "mousedown") {
     event.preventDefault();
     dist.stratX = event.clientX;
-    movetype = "mousedown";
+    movetype = "mousemove";
   } else {
     dist.stratX = event.changedTouches[0].clientX;
     movetype = "touchmove";
   }
-
   wrapper.addEventListener(movetype, onMove);
 }
 
@@ -38,7 +37,7 @@ function onMove(event) {
 }
 
 function onEnd(event) {
-  const movetype = event.type === "moseup" ? "mosemove" : "touchmove";
+  const movetype = event.type === "mouseup" ? "mousemove" : "touchmove";
   wrapper.removeEventListener(movetype, onMove);
   dist.finalPosition = dist.movePosition;
 }
