@@ -4,6 +4,23 @@ const slide = document.querySelector(".slide");
 const wrapper = document.querySelector(".wrapper-slide");
 const dist = { finalPosition: 0, stratX: 0, movement: 0 };
 
+// config slide
+let slideIndex = {};
+
+function slideIndexNav(index) {
+  const lest = slideArray.length - 1;
+  slideIndex = {
+    prev: index ? index - 1 : undefined,
+    active: index,
+    next: index === lest ? undefined : index + 1,
+  };
+  return slideIndex;
+}
+
+function transition(active) {
+  slide.style.transition = active ? "transform  .4s" : "";
+}
+
 function moveSlide(distX) {
   dist.movePosition = distX;
   slide.style.transform = `translate3d(${distX}px, 0, 0)`;
@@ -25,6 +42,7 @@ function onStrat(event) {
     movetype = "touchmove";
   }
   wrapper.addEventListener(movetype, onMove);
+  transition(false);
 }
 
 function onMove(event) {
@@ -40,6 +58,18 @@ function onEnd(event) {
   const movetype = event.type === "mouseup" ? "mousemove" : "touchmove";
   wrapper.removeEventListener(movetype, onMove);
   dist.finalPosition = dist.movePosition;
+  changeSlideOnEnde();
+  transition(true);
+}
+
+function changeSlideOnEnde() {
+  if (dist.movement > 120 && slideIndex.next !== undefined) {
+    activeNextSlide();
+  } else if (dist.movement < -120 && slideIndex.prev !== undefined) {
+    activePrevSlide();
+  } else {
+    changeSlide(slideIndex.active);
+  }
 }
 
 function addSlideEvents() {
@@ -65,15 +95,6 @@ function slidesConfig() {
 }
 const slideArray = slidesConfig();
 
-function slideIndexNav(index) {
-  const lest = slideArray.length - 1;
-  index = {
-    prev: index ? index - 1 : undefined,
-    active: index,
-    next: index === lest ? undefined : index + 1,
-  };
-}
-
 function changeSlide(index) {
   const activeSlide = slideArray[index];
   moveSlide(activeSlide.position);
@@ -81,6 +102,19 @@ function changeSlide(index) {
   dist.finalPosition = activeSlide.position;
 }
 
+function activePrevSlide() {
+  if (slideIndex.prev !== undefined) {
+    return changeSlide(slideIndex.prev);
+  }
+}
+
+function activeNextSlide() {
+  if (slideIndex.next !== undefined) {
+    return changeSlide(slideIndex.next);
+  }
+}
+
 // init
 addSlideEvents();
+transition(true);
 changeSlide(1);
