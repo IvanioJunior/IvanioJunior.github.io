@@ -49,4 +49,38 @@ function addSlideEvents() {
   wrapper.addEventListener("touchend", onEnd);
 }
 
+// slides config
+
+function slidePosition(slide) {
+  const margin = (wrapper.offsetWidth - slide.offsetWidth) / 2;
+  return -(slide.offsetLeft - margin);
+}
+
+function slidesConfig() {
+  const slideArray = [...slide.children].map((element) => {
+    const position = slidePosition(element);
+    return { element, position };
+  });
+  return slideArray;
+}
+const slideArray = slidesConfig();
+
+function slideIndexNav(index) {
+  const lest = slideArray.length - 1;
+  index = {
+    prev: index ? index - 1 : undefined,
+    active: index,
+    next: index === lest ? undefined : index + 1,
+  };
+}
+
+function changeSlide(index) {
+  const activeSlide = slideArray[index];
+  moveSlide(activeSlide.position);
+  slideIndexNav(index);
+  dist.finalPosition = activeSlide.position;
+}
+
+// init
 addSlideEvents();
+changeSlide(1);
