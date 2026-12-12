@@ -3,8 +3,9 @@
 const slide = document.querySelector(".slide");
 const wrapper = document.querySelector(".wrapper-slide");
 const dist = { finalPosition: 0, stratX: 0, movement: 0 };
+const activeClasse = "active";
 
-// config slide
+// save slide
 let slideIndex = {};
 
 function slideIndexNav(index) {
@@ -80,26 +81,30 @@ function addSlideEvents() {
 }
 
 // slides config
-
 function slidePosition(slide) {
   const margin = (wrapper.offsetWidth - slide.offsetWidth) / 2;
   return -(slide.offsetLeft - margin);
 }
 
+let slideArray = [];
 function slidesConfig() {
-  const slideArray = [...slide.children].map((element) => {
+  slideArray = [...slide.children].map((element) => {
     const position = slidePosition(element);
     return { element, position };
   });
-  return slideArray;
 }
-const slideArray = slidesConfig();
+
+function changeActiveClass() {
+  slideArray.forEach((item) => item.element.classList.remove(activeClasse));
+  slideArray[slideIndex.active].element.classList.add(activeClasse);
+}
 
 function changeSlide(index) {
   const activeSlide = slideArray[index];
   moveSlide(activeSlide.position);
   slideIndexNav(index);
   dist.finalPosition = activeSlide.position;
+  changeActiveClass();
 }
 
 function activePrevSlide() {
@@ -114,7 +119,19 @@ function activeNextSlide() {
   }
 }
 
+function onResize() {
+  setTimeout(() => {
+    slidesConfig();
+    changeSlide(slideIndex.active);
+  }, 1000);
+}
+
+window.addEventListener("resize", onResize);
+window.addEventListener("resize", onResize);
+
 // init
+// init
+slidesConfig();
 addSlideEvents();
 transition(true);
-changeSlide(1);
+changeSlide(0);
