@@ -76,16 +76,16 @@
 
 /* decorations */
 
-.dec-l::before {
+.dec-o::before {
   content: "";
   width: 20px;
   height: 3px;
   margin: 0 10px;
   border-radius: 50px;
-  background: var(--color-lgl);
+  background: var(--color-lgo);
 }
 
-.dec-l {
+.dec-o {
   display: flex;
   align-items: center;
 }
@@ -104,53 +104,53 @@
   align-items: center;
 }
 
-.dec-a::before {
+.dec-b::before {
   content: "";
   width: 20px;
   height: 3px;
   margin: 0 10px;
   border-radius: 50px;
-  background: var(--color-lga);
+  background: var(--color-lgb);
 }
 
-.dec-a {
+.dec-b {
   display: flex;
   align-items: center;
 }
 
-.dec-a::before {
+.dec-b::before {
   content: "";
   width: 20px;
   height: 3px;
   margin: 0 10px;
   border-radius: 50px;
-  background: var(--color-lga);
+  background: var(--color-lgb);
 }
 
-.dec-a {
+.dec-b {
   display: flex;
   align-items: center;
 }
 
-.dec-r::before {
+.dec-p::before {
   content: "";
   width: 20px;
   height: 3px;
   margin: 0 10px;
   border-radius: 50px;
-  background: var(--color-lgrd);
+  background: var(--color-lgpd);
 }
 
-.dec-r {
+.dec-p {
   display: flex;
   align-items: center;
 }
 
-.react h2 {
+.in-progress h2 {
   position: relative;
 }
 
-.react h2::after {
+.in-progress h2::after {
   content: "Cursando";
   font:
     600 1.1rem/1.5 "Roboto Condensed",
@@ -162,7 +162,7 @@
   transform: translateX(100%);
   padding: 1px 10px;
   border-radius: 5px;
-  background: var(--color-lga);
+  background: var(--color-lgb);
   color: var(--color-0);
 }
 
@@ -173,7 +173,7 @@
   .dec-code {
     display: none;
   }
-  .react h2::after {
+  .in-progress h2::after {
     top: 6px;
     font-size: 0.9rem;
   }
