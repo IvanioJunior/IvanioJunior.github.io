@@ -62,7 +62,7 @@
   margin-top: 90px;
 }
 
-.complentar {
+.complementar {
   grid-column: 1 / -1;
   max-width: 75%;
   margin-left: auto;
@@ -70,7 +70,7 @@
   margin-bottom: 120px;
 }
 
-.complentar .course:hover {
+.complementar .course:hover {
   background: var(--color-10);
 }
 
@@ -177,7 +177,7 @@
     top: 6px;
     font-size: 0.9rem;
   }
-  .complentar {
+  .complementar {
     max-width: 100%;
     margin-left: 0;
     margin-right: 0;
