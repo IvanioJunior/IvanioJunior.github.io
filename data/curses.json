@@ -1,0 +1,120 @@
+{
+  "categories": {
+    "Front-End": [
+      {
+        "title": "HTML e CSS para Iniciantes",
+        "subtitle": "HTML",
+        "platform": "Origamid",
+        "duration": 46,
+        "status": "completed",
+        "certificate": "https://www.origamid.com/certificate/8315d37e",
+        "color": "lgl",
+        "decoration": "dec-l"
+      },
+      {
+        "title": "JavaScript Completo ES6",
+        "subtitle": "JS",
+        "platform": "Origamid",
+        "duration": 76,
+        "status": "completed",
+        "certificate": "https://www.origamid.com/certificate/a3aaf1af",
+        "color": "lgy",
+        "decoration": "dec-y"
+      },
+      {
+        "title": "React Completo",
+        "subtitle": "JS",
+        "platform": "Origamid",
+        "duration": false,
+        "status": "in-progress",
+        "certificate": false,
+        "color": "lga",
+        "decoration": "dec-a"
+      }
+    ],
+    "Design": [
+      {
+        "title": "UI Design para Uniciante",
+        "subtitle": "DESIGN",
+        "platform": "Origamid",
+        "duration": 34,
+        "status": "completed",
+        "certificate": "https://www.origamid.com/certificate/2c4f4f12",
+        "color": "lgrd",
+        "decoration": "dec-r"
+      },
+      {
+        "title": "CSS Flexbox",
+        "subtitle": "FLEX",
+        "platform": "Origamid",
+        "duration": 6,
+        "status": "completed",
+        "certificate": "https://www.origamid.com/certificate/3a5536de",
+        "color": "lgy",
+        "decoration": "dec-y"
+      },
+      {
+        "title": "CSS Grid Layut",
+        "subtitle": "GRID",
+        "platform": "Origamid",
+        "duration": 10,
+        "status": "completed",
+        "certificate": "https://www.origamid.com/certificate/d2fb51d1",
+        "color": "lga",
+        "decoration": "dec-y"
+      },
+      {
+        "title": "UI Design Avançado",
+        "subtitle": "UI",
+        "platform": "Origamid",
+        "duration": 30,
+        "status": "completed",
+        "certificate": "https://www.origamid.com/certificate/d8901a93",
+        "color": "lgrd",
+        "decoration": "dec-r"
+      },
+      {
+        "title": "UX Design Heuristicas",
+        "subtitle": "UX",
+        "platform": "Origamid",
+        "duration": 16,
+        "status": "completed",
+        "certificate": "https://www.origamid.com/certificate/ed3f33cc",
+        "color": "lgrd",
+        "decoration": "dec-r"
+      }
+    ],
+    "Complementar": [
+      {
+        "title": "De Olho no Primeiro Emprego - Modolo ll",
+        "subtitle": "SENAI",
+        "platform": "Sesi Senai",
+        "duration": 80,
+        "status": "completed",
+        "certificate": false,
+        "color": "lga",
+        "decoration": "dec-a"
+      },
+      {
+        "title": "De Olho no Primeiro Emprego - Modolo ll",
+        "subtitle": "SENAI",
+        "platform": "Sesi Senai",
+        "duration": 80,
+        "status": "completed",
+        "certificate": false,
+        "color": "lga",
+        "decoration": "dec-a"
+      },
+      {
+        "title": "Adiministração",
+        "subtitle": "OURO TECH",
+        "platform": "Ouro Tech",
+        "duration": 10,
+        "status": "completed",
+        "certificate": false,
+        "color": "lgy",
+        "decoration": "dec-y"
+      }
+    ]
+  }
+}
