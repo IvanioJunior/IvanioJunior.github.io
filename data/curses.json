@@ -8,8 +8,8 @@
         "duration": 46,
         "status": "completed",
         "certificate": "https://www.origamid.com/certificate/8315d37e",
-        "color": "lgl",
-        "decoration": "dec-l"
+        "color": "lgo",
+        "decoration": "dec-o"
       },
       {
         "title": "JavaScript Completo ES6",
@@ -28,8 +28,8 @@
         "duration": false,
         "status": "in-progress",
         "certificate": false,
-        "color": "lga",
-        "decoration": "dec-a"
+        "color": "lgb",
+        "decoration": "dec-b"
       }
     ],
     "Design": [
@@ -40,8 +40,8 @@
         "duration": 34,
         "status": "completed",
         "certificate": "https://www.origamid.com/certificate/2c4f4f12",
-        "color": "lgrd",
-        "decoration": "dec-r"
+        "color": "lgpd",
+        "decoration": "dec-p"
       },
       {
         "title": "CSS Flexbox",
@@ -60,7 +60,7 @@
         "duration": 10,
         "status": "completed",
         "certificate": "https://www.origamid.com/certificate/d2fb51d1",
-        "color": "lga",
+        "color": "lgy",
         "decoration": "dec-y"
       },
       {
@@ -70,8 +70,8 @@
         "duration": 30,
         "status": "completed",
         "certificate": "https://www.origamid.com/certificate/d8901a93",
-        "color": "lgrd",
-        "decoration": "dec-r"
+        "color": "lgpd",
+        "decoration": "dec-p"
       },
       {
         "title": "UX Design Heuristicas",
@@ -80,8 +80,8 @@
         "duration": 16,
         "status": "completed",
         "certificate": "https://www.origamid.com/certificate/ed3f33cc",
-        "color": "lgrd",
-        "decoration": "dec-r"
+        "color": "lgpd",
+        "decoration": "dec-p"
       }
     ],
     "Complementar": [
@@ -92,8 +92,8 @@
         "duration": 80,
         "status": "completed",
         "certificate": false,
-        "color": "lga",
-        "decoration": "dec-a"
+        "color": "lgb",
+        "decoration": "dec-b"
       },
       {
         "title": "De Olho no Primeiro Emprego - Modolo ll",
@@ -102,8 +102,8 @@
         "duration": 80,
         "status": "completed",
         "certificate": false,
-        "color": "lga",
-        "decoration": "dec-a"
+        "color": "lgb",
+        "decoration": "dec-b"
       },
       {
         "title": "Adiministração",
