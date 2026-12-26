@@ -2,4 +2,4 @@ import initSlider from "./modules/slide.js";
 import initCursesFetch from "./modules/curses.js";
 
 initSlider();
-initCursesFetch();
+initCursesFetch("./data/curses.json");

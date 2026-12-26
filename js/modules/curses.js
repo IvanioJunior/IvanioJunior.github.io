@@ -1,4 +1,4 @@
-export default function initCursesFetch() {
+export default function initCursesFetch(url) {
   async function fetchCurses(url) {
     const cursesResponse = await fetch(url);
     const cursesJSON = await cursesResponse.json();
@@ -107,5 +107,5 @@ export default function initCursesFetch() {
     ul.appendChild(createLiCard);
   }
 
-  fetchCurses("./data/curses.json");
+  fetchCurses(url);
 }
