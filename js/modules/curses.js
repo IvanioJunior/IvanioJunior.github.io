@@ -7,14 +7,11 @@ export default function initCursesFetch(url) {
         throw new Error("Error loading courses.");
       }
       const cursesJSON = await cursesResponse.json();
-      console.log(cursesJSON);
+
       Object.entries(cursesJSON.categories).forEach(([categories, curses]) => {
         createCurses(categories, curses);
       });
-      console.log(
-        "Cursos renderizados:",
-        document.querySelector(".curses-dynamic .curses").innerHTML,
-      );
+
       document.body.classList.add("courses-loaded");
     } catch (error) {
       console.error("Error:", error);
