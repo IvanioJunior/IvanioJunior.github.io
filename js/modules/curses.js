@@ -1,16 +1,29 @@
 export default function initCursesFetch(url) {
   async function fetchCurses(url) {
-    const cursesResponse = await fetch(url);
-    const cursesJSON = await cursesResponse.json();
+    try {
+      const cursesResponse = await fetch(url);
 
-    Object.entries(cursesJSON.categories).forEach(([categories, curses]) => {
-      createCurses(categories, curses);
-    });
+      if (!cursesResponse.ok) {
+        throw new Error("Error loading courses.");
+      }
+      const cursesJSON = await cursesResponse.json();
+      console.log(cursesJSON);
+      Object.entries(cursesJSON.categories).forEach(([categories, curses]) => {
+        createCurses(categories, curses);
+      });
+      console.log(
+        "Cursos renderizados:",
+        document.querySelector(".curses-dynamic .curses").innerHTML,
+      );
+      document.body.classList.add("courses-loaded");
+    } catch (error) {
+      console.error("Error:", error);
+    }
   }
 
   function createCurses(categories, curse) {
     // create div
-    const divContener = document.querySelector(".curses");
+    const divContener = document.querySelector(".curses-dynamic .curses");
     const createDiv = document.createElement("div");
     createDiv.classList.add(categories.toLowerCase());
     divContener.appendChild(createDiv);

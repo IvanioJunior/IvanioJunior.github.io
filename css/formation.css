@@ -1,3 +1,15 @@
+.curses-dynamic {
+  display: none;
+}
+
+.courses-loaded .curses-static {
+  display: none;
+}
+
+.courses-loaded .curses-dynamic {
+  display: block;
+}
+
 .curses {
   display: grid;
   grid-template-columns: 1fr 1fr;
