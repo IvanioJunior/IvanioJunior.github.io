@@ -4,7 +4,7 @@ export default function initCursesFetch(url) {
       const cursesResponse = await fetch(url);
 
       if (!cursesResponse.ok) {
-        throw new Error("Error loading courses.");
+        throw new Error('Error loading courses.');
       }
       const cursesJSON = await cursesResponse.json();
 
@@ -12,37 +12,45 @@ export default function initCursesFetch(url) {
         createCurses(categories, curses);
       });
 
-      document.body.classList.add("courses-loaded");
+      document.body.classList.add('courses-loaded');
     } catch (error) {
-      console.error("Error:", error);
+      console.error('Error:', error);
     }
+  }
+  function createElement(element, className, parent) {
+    const newElement = document.createElement(element);
+    if (className != undefined) {
+      newElement.classList.add(...className.split(' '));
+    }
+    if (parent != undefined) {
+      parent.appendChild(newElement);
+    }
+    return newElement;
   }
 
   function createCurses(categories, curse) {
     // create div
-    const divContener = document.querySelector(".curses-dynamic .curses");
-    const createDiv = document.createElement("div");
-    createDiv.classList.add(categories.toLowerCase());
-    divContener.appendChild(createDiv);
+    const divContener = document.querySelector('.curses-dynamic .curses');
+    const createDiv = createElement(
+      'div',
+      categories.toLowerCase(),
+      divContener,
+    );
 
     //create h1 end contidion for color
-    const createH1 = document.createElement("h1");
-    createH1.classList.add("font-2-t");
+    const createH1 = createElement('h1', 'font-2-t', createDiv);
     createH1.innerText = categories;
-    createDiv.appendChild(createH1);
 
-    if (categories === "Front-End") {
-      createH1.classList.add("lgy");
-    } else if (categories === "Design") {
-      createH1.classList.add("lgpd");
+    if (categories === 'Front-End') {
+      createH1.classList.add('lgy');
+    } else if (categories === 'Design') {
+      createH1.classList.add('lgpd');
     } else {
-      createH1.classList.add("lgpl");
+      createH1.classList.add('lgpl');
     }
 
     // create ul
-    const createUl = document.createElement("ul");
-    createUl.classList.add("list-course");
-    createDiv.appendChild(createUl);
+    const createUl = createElement('ul', 'list-course', createDiv);
 
     curse.forEach((curse) => {
       createCards(curse, createUl);
@@ -50,68 +58,50 @@ export default function initCursesFetch(url) {
   }
 
   function createCards(curse, ul) {
-    const createLiCard = document.createElement("li");
-    createLiCard.classList.add("course");
+    // create cards
+    const createLiCard = createElement('li', 'course');
 
     // completion check
-
-    if (curse.status === "in-progress") {
-      createLiCard.classList.add("in-progress");
+    if (curse.status === 'in-progress') {
+      createLiCard.classList.add('in-progress');
     }
 
+    // certificate checkerz 
     let container = createLiCard;
-
     if (curse.certificate !== false) {
-      const link = document.createElement("a");
+      const link = createElement('a', undefined, createLiCard)
+      // const link = document.createElement('a');
       link.href = curse.certificate;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
 
-      createLiCard.appendChild(link);
+      // createLiCard.appendChild(link);
       container = link;
     }
 
     // subtitle
-    const createDivCards = document.createElement("div");
-    createDivCards.classList.add("curse-title");
-
-    const createSubTitle = document.createElement("h2");
+    const createDivCards = createElement('div', 'curse-title', container)
+    const createSubTitle = createElement('h2', `font-2-tpb ${curse.color}`, createDivCards)
     createSubTitle.innerText = curse.subtitle;
-    createSubTitle.classList.add("font-2-tpb", curse.color);
 
-    createDivCards.appendChild(createSubTitle);
-    container.appendChild(createDivCards);
 
     // main content
 
     // h3
-    const createH3Crads = document.createElement("h3");
+    const createH3Crads = createElement('h3', `font-2-ts color-0`, container)
     createH3Crads.innerText = curse.title;
-    createH3Crads.classList.add("font-2-ts", "color-0");
 
-    container.appendChild(createH3Crads);
 
-    // div orientaçao
-    const createDivCard2 = document.createElement("div");
-    createDivCard2.classList.add("curse-guide");
+    // div orientation
+    const createDivCard2 = createElement('div', 'curse-guide', container)
 
-    container.appendChild(createDivCard2);
-
-    const createSpanPlatform = document.createElement("span");
+    const createSpanPlatform = createElement('span', `font-2-p color-6`, createDivCard2)
     createSpanPlatform.innerText = curse.platform;
-    createSpanPlatform.classList.add("font-2-p", "color-6");
 
-    const createSpanDeco = document.createElement("span");
-    createSpanDeco.classList.add(curse.decoration);
+    const createSpanDeco = createElement('span', curse.decoration, createDivCard2)
 
-    const createSpanDuration = document.createElement("span");
+    const createSpanDuration = createElement('span', `font-2-p color-6`, createDivCard2)
     createSpanDuration.innerText = `${curse.duration} Horas`;
-    createSpanDuration.classList.add("font-2-p", "color-6");
-
-    // add spans
-    createDivCard2.appendChild(createSpanPlatform);
-    createDivCard2.appendChild(createSpanDeco);
-    createDivCard2.appendChild(createSpanDuration);
 
     // add li or ul
     ul.appendChild(createLiCard);
